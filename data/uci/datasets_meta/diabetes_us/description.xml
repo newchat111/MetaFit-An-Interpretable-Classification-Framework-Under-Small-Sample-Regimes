@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<oml:data_set_description xmlns:oml="http://openml.org/openml">
+  <oml:name>diabetes_us</oml:name>
+  <oml:description>
+Each row concerns hospital records of patients diagnosed with diabetes, 
+who underwent laboratory, medications, and stayed up to 14 days. 
+The goal is to determine the early readmission of the patient within 30 days of discharge. 
+The problem is important for the following reasons. Despite high-quality evidence showing improved clinical outcomes for diabetic patients who receive various preventive and therapeutic interventions, many patients do not receive them. 
+This can be partially attributed to arbitrary diabetes management in hospital environments, which fail to attend to glycemic control. Failure to provide proper diabetes care not only increases the managing costs for the hospitals (as the patients are readmitted) but also impacts the morbidity and mortality of the patients, who may face complications associated with diabetes.
+
+Feature Details:
+
+Variable Name	Role	Type	Demographic	Description	Units	Missing Values
+payer_code	Feature	Categorical		Integer identifier corresponding to 23 distinct values, for example, Blue Cross/Blue Shield, Medicare, and self-pay		yes
+medical_specialty	Feature	Categorical		Integer identifier of a specialty of the admitting physician, corresponding to 84 distinct values, for example, cardiology, internal medicine, family/general practice, and surgeon		yes
+num_lab_procedures	Feature	Integer		Number of lab tests performed during the encounter		no
+num_procedures	Feature	Integer		Number of procedures (other than lab tests) performed during the encounter		no
+num_medications	Feature	Integer		Number of distinct generic names administered during the encounter		no
+number_outpatient	Feature	Integer		Number of outpatient visits of the patient in the year preceding the encounter		no
+number_emergency	Feature	Integer		Number of emergency visits of the patient in the year preceding the encounter		no
+number_inpatient	Feature	Integer		Number of inpatient visits of the patient in the year preceding the encounter		no
+diag_1	Feature	Categorical		The primary diagnosis (coded as first three digits of ICD9); 848 distinct values		yes
+diag_2	Feature	Categorical		Secondary diagnosis (coded as first three digits of ICD9); 923 distinct values		yes
+diag_3	Feature	Categorical		Additional secondary diagnosis (coded as first three digits of ICD9); 954 distinct values		yes
+number_diagnoses	Feature	Integer		Number of diagnoses entered to the system		no
+max_glu_serum	Feature	Categorical		Indicates the range of the result or if the test was not taken. Values: &gt;200, &gt;300, normal, and none if not measured		no
+A1Cresult	Feature	Categorical		Indicates the range of the result or if the test was not taken. Values: &gt;8 if the result was greater than 8%, &gt;7 if the result was greater than 7% but less than 8%, normal if the result was less than 7%, and none if not measured.		no
+metformin	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+repaglinide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+nateglinide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+chlorpropamide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+glimepiride	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+acetohexamide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+glipizide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+glyburide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+tolbutamide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+pioglitazone	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+rosiglitazone	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+acarbose	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+miglitol	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+troglitazone	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+tolazamide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+examide	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+citoglipton	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+insulin	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+glyburide-metformin	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+glipizide-metformin	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+glimepiride-pioglitazone	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+metformin-rosiglitazone	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+metformin-pioglitazone	Feature	Categorical		The feature indicates whether the drug was prescribed or there was a change in the dosage. Values: up if the dosage was increased during the encounter, down if the dosage was decreased, steady if the dosage did not change, and no if the drug was not prescribed		no
+change	Feature	Categorical		Indicates if there was a change in diabetic medications (either dosage or generic name). Values: change and no change		no
+diabetesMed	Feature	Categorical		Indicates if there was any diabetic medication prescribed. Values: yes and no		no
+readmitted	Target	Categorical		Days to inpatient readmission. Values: &lt;30 if the patient was readmitted in less than 30 days, &gt;30 if the patient was readmitted in more than 30 days, and No for no record of readmission.		no
+
+Prepared table used in this experiment:
+- The binary target column is named target: 1 means readmission within 30 days
+  (readmitted was '&lt;30'); 0 means later readmission or no readmission.
+- The descriptions above document the original source variables. Only columns
+  present in the prepared CSV are available as predictors.
+- encounter_id, patient_nbr, payer_code, and the original readmitted outcome
+  were removed. Alternative readmission labels are not included as predictors.
+- admission_type_id, discharge_disposition_id, and admission_source_id contain
+  category descriptions from IDS_mapping.csv, rather than numeric identifiers.
+- diag_1, diag_2, and diag_3 were replaced by primary_diagnosis_group,
+  secondary_diagnosis_group, and additional_diagnosis_group, respectively.
+  These are broad clinical categories rather than the original ICD9 codes.
+- weight was renamed weight_category; missing weight is represented by Unknown
+  and the binary indicator weight_missing.
+- had_outpatient_visit, had_emergency_visit, and had_inpatient_visit indicate
+  whether the corresponding number_* visit count is greater than zero.
+- Missing categorical values use Unknown; source values 'None' are represented
+  as Not measured where they were preserved by CSV parsing.
+- Categorical predictors are one-hot encoded by exp.py before splitting.
+</oml:description>
+  <oml:default_target_attribute>target</oml:default_target_attribute>
+</oml:data_set_description>

@@ -1,0 +1,40 @@
+# Python caches and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Local environments and credentials
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Package build output
+build/
+dist/
+*.egg-info/
+
+# Experiment output and model weights
+/exp/runs/
+/runs/
+/outputs/
+/checkpoints/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+*~
