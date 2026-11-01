@@ -1,9 +1,11 @@
 """MetaFit training configuration and orchestration."""
 
 import json
+from pathlib import Path
 from typing import Any, Dict, Literal, Optional
 import numpy as np
 import pandas as pd
+from tqdm.auto import tqdm
 from .prompts.template import PromptBuilder
 from .tree import Candidate, LLMDecisionTree
 from .agents import Agent
@@ -221,17 +223,27 @@ class Trainer:
             previous_tree = serialize_fitted_tree(self.history_[-1]["candidate"].tree.model_json)
             sample_feedback = self.history_[-1]["sample_feedback"]
         completed = len(self.history_)
-        for update, batch_df in enumerate(batches[completed:], start=completed + 1):
-            prompt = prompt_builder.build_update_prompt(batch_df, previous_tree, sample_feedback)
-            update_candidates = self.generate_candidates(prompt, batch_df, update)
-            self.candidates_.extend(update_candidates)
-            self.current_candidate_ = max(update_candidates, key=score)
-            current_tree = self.current_candidate_.tree
-            previous_tree = serialize_fitted_tree(current_tree.model_json)
-            sample_feedback = get_sample_feedback(
-                current_tree, train, output_col, self.misclassified_top_k
-            )
-            self.logger.log_update(self, update, prompt, sample_feedback)
+        with tqdm(
+            total=self.update_n, initial=completed, unit="update",
+            desc=f"MetaFit [{Path(self.output_dir).name}]", dynamic_ncols=True,
+        ) as progress:
+            for update, batch_df in enumerate(batches[completed:], start=completed + 1):
+                prompt = prompt_builder.build_update_prompt(batch_df, previous_tree, sample_feedback)
+                update_candidates = self.generate_candidates(prompt, batch_df, update)
+                self.candidates_.extend(update_candidates)
+                self.current_candidate_ = max(update_candidates, key=score)
+                current_tree = self.current_candidate_.tree
+                previous_tree = serialize_fitted_tree(current_tree.model_json)
+                sample_feedback = get_sample_feedback(
+                    current_tree, train, output_col, self.misclassified_top_k
+                )
+                self.logger.log_update(self, update, prompt, sample_feedback)
+                progress.set_postfix(
+                    train=self.current_candidate_.full_train_metrics[self.selection_metric],
+                    val=self.current_candidate_.metrics["val"][self.selection_metric],
+                    refresh=False,
+                )
+                progress.update(1)
 
         self.best_candidate_ = max(self.candidates_, key=score)
         if self.bootstrap_selection_iterations > 0:

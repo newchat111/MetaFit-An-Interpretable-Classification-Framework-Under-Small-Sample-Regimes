@@ -7,7 +7,8 @@ PROJECT_ROOT="$(cd -- "${SCRIPT_DIR}/../../.." && pwd)"
 cd "${PROJECT_ROOT}"
 
 DATA_SPLIT_SEED=114514
-MODEL_SEEDS=(0 1 2)
+# MODEL_SEEDS=(0 1 2)
+MODEL_SEEDS=(0)
 STATUS=0
 
 # total_n train_n val_n
@@ -45,7 +46,7 @@ for config in "${CONFIGS[@]}"; do
             --bootstrap_selection_iterations 100 \
             --return_weights llm_polish \
             --regularizer_candidate_count 5 \
-            --output_dir "exp/runs/official_v2/scalability/n_${total_n}/model_seed${model_seed}" \
+            --output_dir "exp/runs/scalability/n_${total_n}/model_seed${model_seed}" \
             --data_split_seed "${DATA_SPLIT_SEED}" \
             --model_seed "${model_seed}" || STATUS=1
     done
