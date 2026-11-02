@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metafit"
+version = "0.1.0"
+description = "LLM-guided interpretable decision-tree learning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "tqdm",
+    "openai",
+]
+
+[project.optional-dependencies]
+local = ["torch", "transformers"]
+
+[tool.setuptools]
+include-package-data = false
+py-modules = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["metafit", "metafit.*"]
+namespaces = true
