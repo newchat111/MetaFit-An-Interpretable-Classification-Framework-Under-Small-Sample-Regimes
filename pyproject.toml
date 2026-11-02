@@ -16,6 +16,7 @@ dependencies = [
     "matplotlib",
     "tqdm",
     "openai",
+    "tokenizers",
 ]
 
 [project.optional-dependencies]

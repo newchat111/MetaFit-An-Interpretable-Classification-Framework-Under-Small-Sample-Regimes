@@ -38,3 +38,6 @@ dist/
 .vscode/
 .DS_Store
 *~
+
+tmp
+runs

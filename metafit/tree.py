@@ -139,15 +139,15 @@ class LLMDecisionTree:
         output_path: str | None = None,
         *,
         leaf_prefix: str = "M",
-        font_family: str = "Times New Roman",
+        font_family: str = "DejaVu Sans",
         font_dir: str | None = None,
     ):
         """Return a compact Matplotlib figure of the fitted decision tree.
 
         With output_path (a file stem or PNG/SVG path), save a PNG, an outlined
         SVG for PowerPoint, and an editable SVG. Feature names are unchanged.
-        Install Times New Roman or supply font_dir with its font files; use
-        font_family to select another installed font. Thresholds must be fitted
+        Defaults to Matplotlib's bundled DejaVu Sans. To use Times New Roman,
+        specify font_family and install it or supply font_dir. Thresholds must be fitted
         numbers, not unresolved intervals. In notebooks, use display(fig).
 
         Example: fig = tree.show_fig("results/metafit_tree")

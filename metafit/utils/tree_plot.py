@@ -39,7 +39,7 @@ def wrap_tree_feature(name, width=32):
     return textwrap.fill(str(name), width=width, break_long_words=False, break_on_hyphens=False)
 
 
-def draw_tree_diagram(tree, leaf_prefix="M", font_family="Times New Roman", font_dir=None):
+def draw_tree_diagram(tree, leaf_prefix="M", font_family="DejaVu Sans", font_dir=None):
     """Draw saved thresholds without changing the tree or its branch semantics."""
     nodes = []
     split_number = 0

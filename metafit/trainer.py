@@ -173,6 +173,19 @@ class Trainer:
             f"at update {update}. Last error: {last_error}"
         ) from last_error
 
+    def estimate_tokens(
+        self,
+        *,
+        tokenizer_path: str = "tmp/deepseek_v4_tokenizer/tokenizer.json",
+        tree_depth: int = 3,
+        token_counter=None,
+    ):
+        """Estimate fresh full-fit input + output tokens without API calls.
+        """
+        from .utils.token_estimator import estimate_tokens
+
+        return estimate_tokens(self, tokenizer_path, tree_depth, token_counter)
+
     def fit(self) -> LLMDecisionTree:
         """Run updates and return the bootstrap-best or LLM-selected tree.
 
