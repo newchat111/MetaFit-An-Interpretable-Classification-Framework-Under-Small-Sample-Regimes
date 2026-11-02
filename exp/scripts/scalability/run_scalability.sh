@@ -7,8 +7,7 @@ PROJECT_ROOT="$(cd -- "${SCRIPT_DIR}/../../.." && pwd)"
 cd "${PROJECT_ROOT}"
 
 DATA_SPLIT_SEED=114514
-# MODEL_SEEDS=(0 1 2)
-MODEL_SEEDS=(0)
+MODEL_SEEDS=(0 1 2)
 STATUS=0
 
 # total_n train_n val_n

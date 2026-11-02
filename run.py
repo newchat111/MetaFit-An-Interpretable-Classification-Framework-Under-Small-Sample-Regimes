@@ -16,11 +16,11 @@ from metafit.utils.process import stratified_split_indices
 
 @dataclass
 class RunConfig:
-    csv_path: str
-    output_dir: str = "outputs/my_dataset"
-    train_n: int = 60
-    val_n: int = 40  # All remaining rows form the held-out test set.
-    data_split_seed: int = 114514
+    csv_path: str # path to your dataset
+    output_dir: str = "outputs/my_dataset" # output folder path
+    train_n: int = 60 #number of samples in the training set
+    val_n: int = 40  #number of samples in the validation set, remaining data will be used as the test set
+    data_split_seed: int = 114514 #controls 
     model_seed: int = 0
     model_name: str = "deepseek-v4-pro"
     base_url: str = "https://api.deepseek.com"
