@@ -93,7 +93,7 @@ def stratified_split_indices(
     rng = np.random.default_rng(random_state)
     class_indices = {}
     for label in classes:
-        indices = labels.index[labels == label].to_numpy()
+        indices = labels.index[labels == label].to_numpy(copy=True)
         rng.shuffle(indices)
         class_indices[label] = list(indices)
 

@@ -11,7 +11,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from .utils import format_leaf_label, make_tree_adapter
+from .utils import make_tree_adapter
 
 
 class TreeDiff:
@@ -116,16 +116,38 @@ class TreeDiff:
             self._regret = matrix
         return self._regret.copy()
 
-    def show_regret_matrix(self):
-        """Return a Matplotlib heatmap of globally normalized regret values."""
+    def show_regret_matrix(self, *, show_paths: bool = False):
+        """Return a heatmap with compact leaf IDs by default.
+
+        Set show_paths=True to include wrapped decision paths in tick labels.
+        Full paths are also available in leaf_summary().
+        """
+        from textwrap import fill
         import matplotlib.pyplot as plt
         from matplotlib.colors import TwoSlopeNorm
 
         matrix = self.regret_matrix()
         max_abs_value = float(np.abs(matrix.to_numpy()).max())
-        figure_width = max(7.0, 1.5 + 1.5 * len(matrix.columns))
+        def tick_label(adapter, leaf_id):
+            if not show_paths:
+                return leaf_id
+            leaf = adapter.leaf_lookup[leaf_id]
+            return leaf_id + "\n" + fill(leaf.path, width=36)
+
+        x_labels = [tick_label(self._tree_b, leaf_id) for leaf_id in matrix.columns]
+        y_labels = [tick_label(self._tree_a, leaf_id) for leaf_id in matrix.index]
+        figure_width = max(9.0, 4.0 + 1.5 * len(matrix.columns))
+        if show_paths:
+            figure_width += 4.0
         figure_height = max(5.0, 1.5 + 1.1 * len(matrix.index))
-        fig, axis = plt.subplots(figsize=(figure_width, figure_height))
+        if show_paths:
+            figure_height = max(
+                figure_height,
+                2.5 + sum(max(1.1, 0.22 * len(label.splitlines())) for label in y_labels),
+            )
+        fig, axis = plt.subplots(
+            figsize=(figure_width, figure_height), layout="constrained"
+        )
 
         if max_abs_value > 0:
             image = axis.imshow(
@@ -140,17 +162,17 @@ class TreeDiff:
         axis.set_xticks(range(len(matrix.columns)))
         axis.set_yticks(range(len(matrix.index)))
         axis.set_xticklabels(
-            [format_leaf_label(self._tree_b.leaf_lookup[leaf_id]) for leaf_id in matrix.columns],
+            x_labels,
             rotation=45,
             ha="right",
         )
         axis.set_yticklabels(
-            [format_leaf_label(self._tree_a.leaf_lookup[leaf_id]) for leaf_id in matrix.index]
+            y_labels
         )
         axis.set_xlabel("Tree B leaves")
         axis.set_ylabel("Tree A leaves")
         axis.set_title("Leaf-Pair Regret Contributions (Tree A error - Tree B error)")
-        colorbar = fig.colorbar(image, ax=axis)
+        colorbar = fig.colorbar(image, ax=axis, fraction=0.046, pad=0.04)
         colorbar.set_label("Regret contribution normalized by total samples")
 
         for row_index in range(matrix.shape[0]):
@@ -158,7 +180,6 @@ class TreeDiff:
                 value = matrix.iat[row_index, column_index]
                 color = "white" if max_abs_value and abs(value) > max_abs_value * 0.55 else "black"
                 axis.text(column_index, row_index, f"{value:.3f}", ha="center", va="center", color=color)
-        fig.tight_layout()
         return fig
 
     def leaf_summary(self) -> pd.DataFrame:
