@@ -6,7 +6,7 @@ cd "$(dirname -- "${BASH_SOURCE[0]}")"
 # Edit metadata.py and the CSV path below before running: bash run.sh
 # Set your API key in the terminal: export my_OPENAI_API_KEY="your-key"
 exec python run.py \
-    --csv_path "your_dataset.csv" \
+    --csv_path "<your_dataset.csv>" \
     --output_dir "outputs/my_dataset" \
     --train_n 60 \
     --val_n 40 \

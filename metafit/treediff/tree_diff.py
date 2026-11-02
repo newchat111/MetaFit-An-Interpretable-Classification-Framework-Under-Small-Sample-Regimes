@@ -171,7 +171,7 @@ class TreeDiff:
         )
         axis.set_xlabel("Tree B leaves")
         axis.set_ylabel("Tree A leaves")
-        axis.set_title("Leaf-Pair Regret Contributions (Tree A error - Tree B error)")
+        axis.set_title("Leaf-Pair Regret Contributions")
         colorbar = fig.colorbar(image, ax=axis, fraction=0.046, pad=0.04)
         colorbar.set_label("Regret contribution normalized by total samples")
 
