@@ -134,7 +134,46 @@ class LLMDecisionTree:
         # Serialize the working tree, including any fitted threshold values.
         return json.dumps(self.model_json, indent=2, ensure_ascii=False)
 
-    def explain(self, input_data: pd.DataFrame | None = None) -> str:
+    def show_fig(
+        self,
+        output_path: str | None = None,
+        *,
+        leaf_prefix: str = "M",
+        font_family: str = "Times New Roman",
+        font_dir: str | None = None,
+    ):
+        """Return a compact Matplotlib figure of the fitted decision tree.
+
+        With output_path (a file stem or PNG/SVG path), save a PNG, an outlined
+        SVG for PowerPoint, and an editable SVG. Feature names are unchanged.
+        Install Times New Roman or supply font_dir with its font files; use
+        font_family to select another installed font. Thresholds must be fitted
+        numbers, not unresolved intervals. In notebooks, use display(fig).
+
+        Example: fig = tree.show_fig("results/metafit_tree")
+        """
+        from pathlib import Path
+        import matplotlib.pyplot as plt
+        from .utils.tree_plot import draw_tree_diagram
+
+        figure = draw_tree_diagram(
+            self.model_json, leaf_prefix=leaf_prefix,
+            font_family=font_family, font_dir=font_dir,
+        )
+        if output_path is not None:
+            path = Path(output_path)
+            if path.suffix.lower() in {".png", ".svg", ".pdf"}:
+                path = path.with_suffix("")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            options = {"dpi": 300, "bbox_inches": "tight", "facecolor": "white"}
+            with plt.rc_context({"svg.fonttype": "path"}):
+                figure.savefig(path.with_name(path.name + ".svg"), **options)
+            with plt.rc_context({"svg.fonttype": "none"}):
+                figure.savefig(path.with_name(path.name + "_editable.svg"), **options)
+            figure.savefig(path.with_name(path.name + ".png"), **options)
+        return figure
+
+    def explain(self) -> str:
         """Return the LLM's rationale for the tree."""
         # This currently explains the whole tree; input_data is unused.
         return self.rationale
