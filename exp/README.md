@@ -15,6 +15,10 @@ We only included datasets from UCI Machine Learning Repository and excluded data
 
 ## To run experiment on main performance across all datasets, run
 
+```bash
+export my_OPENAI_API_KEY="<your-api-key>" #obtain this api key from https://platform.deepseek.com/api_keys
+```
+
 Open [run_scalability.sh](scripts/scalability/run_scalability.sh).
 
 ```bash
