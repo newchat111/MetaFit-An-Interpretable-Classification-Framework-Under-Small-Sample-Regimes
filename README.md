@@ -41,7 +41,7 @@ val_df = development_df.iloc[indices["val"]].reset_index(drop=True)
 
 ### 2. Describe the task (configure metadata)
 
-These descriptions give the LLM context about your data.
+These descriptions give the LLM context about your data. 
 
 ```python
 metadata = {
@@ -51,6 +51,7 @@ metadata = {
     "context_description": (
         "<Explain what each row represents and what each target label means.>\n"
         "<Describe each feature, including its units or encoded values.>"
+        "<You can write anything that you want the LLM to know.>"
     ),
 }
 ```
