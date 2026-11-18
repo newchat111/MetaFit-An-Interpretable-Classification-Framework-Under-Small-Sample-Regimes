@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.data_registry import UCIRegistry
-from metafit.agents import APIAgent, LocalAgent
+from metafit.agents import Agent, APIAgent, LocalAgent
 from metafit.trainer import Trainer
 from metafit.logger import TrainerLogger
 from metafit.utils.analysis import (
@@ -70,7 +70,7 @@ class ExpConfig:
     resume: bool = True
 
 
-def run_experiment(args: ExpConfig):
+def run_experiment(args: ExpConfig, agent: Agent | None = None):
     # 1. Load, prepare, and split one dataset.
     registry = UCIRegistry(ROOT / args.data_path).get_registry()
     dataset_id = args.dataset_id
@@ -111,7 +111,7 @@ def run_experiment(args: ExpConfig):
     }, split_indices)
 
     # 2. Initialize the configured agent outside the trainer.
-    if args.backend == "api":
+    if agent is None and args.backend == "api":
         agent = APIAgent(
             api_key=os.environ[args.api_key_env_var],
             model_name=args.model_name,
@@ -120,7 +120,7 @@ def run_experiment(args: ExpConfig):
             client_kwargs=args.client_kwargs,
             generation_kwargs=args.generation_kwargs,
         )
-    else:
+    elif agent is None:
         import torch
 
         torch.manual_seed(args.model_seed)

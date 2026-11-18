@@ -3,8 +3,6 @@
 LLM-guided interpretable decision-tree learning. For a worked example, see
 [the example notebook](example/example.ipynb). To replicate our experiments, see [README](exp/README.md)  
 
-see official repo: https://github.com/newchat111/MetaFit-An-Interpretable-Classification-Framework-Under-Small-Sample-Regimes
-
 ## Installation
 ```bash
 git clone git@github.com:newchat111/MetaFit-An-Interpretable-Classification-Framework-Under-Small-Sample-Regimes.git
@@ -80,7 +78,7 @@ trainer = Trainer(
     train_method="exact_tree",  # Use the numeric thresholds proposed by the LLM.
     update_n=3,                 # Number of model updates.
     batch_size=15,              # Labeled examples shown per update.
-    return_weights="best",     # Return the highest-scoring candidate.
+    return_weights="llm_polish",     # Use the LLM to select the final decision tree.
     output_dir="runs/quickstart",
 )
 ```
@@ -105,7 +103,7 @@ trainer = Trainer(
     selection_metric="f1",
     update_n=3,
     batch_size=15,
-    return_weights="best",
+    return_weights="llm_polish",
     output_dir="runs/quickstart_interval",
 )
 ```
