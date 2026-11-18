@@ -1,7 +1,10 @@
 # MetaFit
 
-LLM-guided interpretable decision-tree learning. For a worked example, see
-[the example notebook](example/example.ipynb). To replicate our experiments, see [README](exp/README.md)  
+For a worked example, see the [example notebook](example/example.ipynb). To reproduce our experiments, see the [Experiment README](exp/README.md).
+
+This repository contains only datasets from the UCI Machine Learning Repository. To comply with PhysioNet's data-use policies, we cannot redistribute the GOSSIS and SCRIPT-X2B8 datasets. You can download these datasets from https://physionet.org/content/gossis-1-eicu/1.0.0/ and https://physionet.org/content/script-x2b8-dataset/1.0.0/, respectively, after obtaining the necessary permissions.
+
+We will then provide the experimental code for these two datasets upon reasonable request.
 
 ## Installation
 ```bash
@@ -13,11 +16,6 @@ pip install metafit
 ```
 
 ## Quick start: use your own dataset
-
-Run the following blocks in order. Replace the CSV paths, target column,
-dataset descriptions, and model name with your own values. The CSVs should
-contain numeric features with missing values handled in advance, and use the
-same columns and label encoding. 
 
 ### 1. Load and split the data
 
@@ -109,8 +107,7 @@ trainer = Trainer(
 ```
 
 `de_config` controls differential evolution. Increasing `maxiter` or `popsize`
-allows a larger search and takes more time. Call `trainer.fit()` in step 4 for
-either strategy; it returns a tree with numeric thresholds.
+allows a larger search and takes more time.
 
 
 ### 4. Train, inspect, and evaluate
@@ -125,8 +122,7 @@ print(tree.rationale)
 
 print(evaluate(tree, test_df, output_col))
 ```
-
-Optionally save a tree diagram:
+Save a tree diagram:
 
 ```python
 fig = tree.show_fig("runs/quickstart/tree")
@@ -146,7 +142,7 @@ To use a local model, replace the `APIAgent(...)` block above with this
 `LocalAgent(...)` configuration before creating `Trainer`. This example uses
 [Qwen3-30B-A3B](https://huggingface.co/Qwen/Qwen3-30B-A3B).
 
-Install the local-model dependencies, including Accelerate for automatic device placement:
+Install the local-model dependencies.
 
 ```bash
 python -m pip install "metafit[local]" accelerate
@@ -172,9 +168,6 @@ agent = LocalAgent(
 
 ## Trainer configuration
 
-Pass these arguments to `Trainer(...)`. Defaults below are the constructor
-defaults; the quick start above overrides some of them.
-
 | Argument | Default | Meaning |
 | --- | --- | --- |
 | `agent` | Required | The model connection, such as an `APIAgent` or `LocalAgent`. |
@@ -184,13 +177,13 @@ defaults; the quick start above overrides some of them.
 | `train_method` | `"interval_tree"` | `"exact_tree"` uses the LLM's numeric thresholds. `"interval_tree"` optimizes the LLM's threshold ranges using `de_config`. |
 | `update_n` | `9` | Total number of model updates. |
 | `batch_size` | `15` | Number of labeled examples shown per update, sampled with replacement. `0` shows no examples. |
-| `regularizer_candidate_count` | `5` | Number of tree proposals requested per update; at most this many are fitted from each response. |
+| `regularizer_candidate_count` | `5` | Number of tree proposals requested per update; we usually don't change it. |
 | `stratify_batches` | `True` | Balance the classes when sampling examples. |
 | `misclassified_top_k` | `10` | Maximum number of misclassified training examples included in the next update's feedback. `0` omits these examples. |
 | `updates_per_epoch` | `3` | Number of updates before advancing the seed used to sample batches. |
 | `selection_metric` | `"f1"` | Metric used to optimize and rank trees: `"accuracy"`, `"precision"`, `"recall"`, `"f1"`, or `"roc_auc"`. |
-| `return_weights` | `"llm_polish"` | `"best"` returns the tree with the highest bootstrap validation mean. `"llm_polish"` asks the LLM to choose an existing fitted tree using candidate scores. |
-| `bootstrap_selection_iterations` | `100` | Number of validation resamples used to score each candidate. With `"best"`, `0` uses the original validation score. `"llm_polish"` uses a positive count. |
+| `return_weights` | `"llm_polish"` | `"best"` returns the tree with the highest bootstrap validation mean. `"llm_polish"` asks the LLM to choose a candidiate. |
+| `bootstrap_selection_iterations` | `100` | Number of validation resamples used to score each candidate. |
 | `bootstrap_selection_sample_size` | `None` | Rows drawn with replacement per validation resample. `None` uses the validation-set size. |
 | `random_state` | `114514` | Seed for sampling training batches and bootstrap validation rows. |
 | `de_config` | `None` | Differential-evolution settings for `"interval_tree"`, such as `maxiter`, `popsize`, `tol`, and `seed`. Supply a dictionary when using this method. |
