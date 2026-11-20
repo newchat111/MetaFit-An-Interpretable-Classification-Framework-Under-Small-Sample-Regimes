@@ -1,8 +1,8 @@
-# MetaFit
+# Welcome to the official repo of MetaFit!
 
 For a worked example, see the [example notebook](example/example.ipynb). To reproduce our experiments, see the [Experiment README](exp/README.md).
 
-This repository contains only datasets from the UCI Machine Learning Repository. To comply with PhysioNet's data-use policies, we cannot redistribute the GOSSIS and SCRIPT-X2B8 datasets. You can download these datasets from https://physionet.org/content/gossis-1-eicu/1.0.0/ and https://physionet.org/content/script-x2b8-dataset/1.0.0/, respectively, after obtaining the necessary permissions.
+This repository contains only datasets from the UCI Machine Learning Repository. To comply with PhysioNet's data-use policies, we cannot redistribute the GOSSIS and SCRIPT-X2B8 datasets as well as their codes. You can download these datasets from https://physionet.org/content/gossis-1-eicu/1.0.0/ and https://physionet.org/content/script-x2b8-dataset/1.0.0/, respectively, after obtaining the necessary permissions.
 
 We will then provide the experimental code for these two datasets upon reasonable request.
 
