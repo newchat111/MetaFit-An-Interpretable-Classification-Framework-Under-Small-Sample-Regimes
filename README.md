@@ -6,6 +6,8 @@ This repository contains only datasets from the UCI Machine Learning Repository.
 
 We will then provide the experimental code for these two datasets upon reasonable request.
 
+![MetaFit framework overview](image/metafit.png)
+
 ## Installation
 ```bash
 git clone git@github.com:newchat111/MetaFit-An-Interpretable-Classification-Framework-Under-Small-Sample-Regimes.git
